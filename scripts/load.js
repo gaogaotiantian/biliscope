@@ -23,6 +23,7 @@ function loadOptions() {
         aiSummaryHoverThreshold: 800,
         enableVideoTag: true,
         enableVideoData: true,
+        maxPageCount: null,
         enableIpLabel: true,
         minSize: 5
     });

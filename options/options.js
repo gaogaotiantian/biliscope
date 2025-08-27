@@ -1,7 +1,7 @@
 function show_status(text, time) {
     var status = document.getElementById('status');
     status.textContent = text;
-    setTimeout(function() {
+    setTimeout(function () {
         status.textContent = '';
     }, time);
 }
@@ -9,7 +9,7 @@ function show_status(text, time) {
 function clear_notes() {
     chrome.storage.local.set({
         noteData: {}
-    }, function() {
+    }, function () {
         show_status('清空成功', 1500);
     });
 }
@@ -17,9 +17,9 @@ function clear_notes() {
 function export_notes() {
     chrome.storage.local.get({
         noteData: {}
-    }, function(result) {
+    }, function (result) {
         noteData = result.noteData;
-        const blob = new Blob([JSON.stringify(noteData)], {'type': 'application/json'});
+        const blob = new Blob([JSON.stringify(noteData)], { 'type': 'application/json' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
@@ -48,7 +48,7 @@ function extend_notes() {
             }
             chrome.storage.local.get({
                 noteData: {}
-            }, function(result) {
+            }, function (result) {
                 let origNoteData = result.noteData;
                 for (let key in noteData) {
                     if (!(key in origNoteData)) {
@@ -56,7 +56,7 @@ function extend_notes() {
                     }
                 }
                 chrome.storage.local.set({
-                    noteData:origNoteData
+                    noteData: origNoteData
                 });
                 show_status('添加成功', 1500);
             });
@@ -101,7 +101,7 @@ function import_notes() {
 function display_tag_colors() {
     chrome.storage.sync.get({
         tagColors: {}
-    }, function(result) {
+    }, function (result) {
         const tagColors = result.tagColors;
         const tagColorDisplay = document.getElementById('tag-color-setting-display-div');
         tagColorDisplay.innerHTML = '';
@@ -111,8 +111,8 @@ function display_tag_colors() {
             tagColorItem.className = 'tag-color-setting-item';
             tagColorItem.setAttribute('tag', tag);
             tagColorItem.innerHTML = `<span class="tag-name">${tag}</span>` +
-                                     `<input type="color" tag=${tag} value=${tagColor}>` +
-                                     `<svg xmlns="http://www.w3.org/2000/svg" class="tag-delete-icon" tag=${tag} height="14px" viewBox="0 0 512 512"><!--!Font Awesome Free 6.5.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2023 Fonticons, Inc.--><path d="M135.2 17.7L128 32H32C14.3 32 0 46.3 0 64S14.3 96 32 96H416c17.7 0 32-14.3 32-32s-14.3-32-32-32H320l-7.2-14.3C307.4 6.8 296.3 0 284.2 0H163.8c-12.1 0-23.2 6.8-28.6 17.7zM416 128H32L53.2 467c1.6 25.3 22.6 45 47.9 45H346.9c25.3 0 46.3-19.7 47.9-45L416 128z"/></svg>`;
+                `<input type="color" tag=${tag} value=${tagColor}>` +
+                `<svg xmlns="http://www.w3.org/2000/svg" class="tag-delete-icon" tag=${tag} height="14px" viewBox="0 0 512 512"><!--!Font Awesome Free 6.5.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2023 Fonticons, Inc.--><path d="M135.2 17.7L128 32H32C14.3 32 0 46.3 0 64S14.3 96 32 96H416c17.7 0 32-14.3 32-32s-14.3-32-32-32H320l-7.2-14.3C307.4 6.8 296.3 0 284.2 0H163.8c-12.1 0-23.2 6.8-28.6 17.7zM416 128H32L53.2 467c1.6 25.3 22.6 45 47.9 45H346.9c25.3 0 46.3-19.7 47.9-45L416 128z"/></svg>`;
             tagColorDisplay.appendChild(tagColorItem);
             Array.from(tagColorDisplay.getElementsByClassName('tag-delete-icon')).forEach(element => {
                 element.addEventListener('click', () => {
@@ -132,12 +132,12 @@ function display_tag_colors() {
 function add_tag_color(tag, color) {
     chrome.storage.sync.get({
         tagColors: {}
-    }, function(result) {
+    }, function (result) {
         tagColors = result.tagColors;
         tagColors[tag] = color;
         chrome.storage.sync.set({
             tagColors: tagColors
-        }, function() {
+        }, function () {
             display_tag_colors();
         });
     });
@@ -146,12 +146,12 @@ function add_tag_color(tag, color) {
 function delete_tag_color(tag) {
     chrome.storage.sync.get({
         tagColors: {}
-    }, function(result) {
+    }, function (result) {
         tagColors = result.tagColors;
         delete tagColors[tag];
         chrome.storage.sync.set({
             tagColors: tagColors
-        }, function() {
+        }, function () {
             display_tag_colors();
         });
     });
@@ -179,6 +179,7 @@ const all_options = [
     ['enable-tag-color', null, true],
     ['enable-ip-label', null, true],
     ['enable-video-data', null, true],
+    ['max-page-count', null, null],
     ['min-number', 'minSize', 5],
 ]
 
@@ -199,7 +200,7 @@ function save_options() {
             url: "https://*.bilibili.com/*"
         }).then(tabs => {
             tabs.forEach(tab => {
-                chrome.tabs.sendMessage(tab.id, {action: "reloadOptions"});
+                chrome.tabs.sendMessage(tab.id, { action: "reloadOptions" });
             });
         });
 
@@ -264,5 +265,5 @@ document.getElementById('clear-note-confirm').addEventListener('click', () => {
 });
 
 document.getElementById('report-issue').addEventListener('click', () => {
-    chrome.tabs.create({url: 'https://github.com/gaogaotiantian/biliscope/issues'});
+    chrome.tabs.create({ url: 'https://github.com/gaogaotiantian/biliscope/issues' });
 });
