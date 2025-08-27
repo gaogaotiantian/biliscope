@@ -170,7 +170,7 @@ function getUserProfileCardDataHTML(data) {
                     <span class="idc-meta-item"><data-title>上次投稿</data-title> ${timestampToDisplay(data["lastVideoTimestamp"])}</span>
                 </div>
                 <div class="idc-meta" style="${data["count"] ? "": "display: none"}">
-                    <span class="idc-meta-item"><data-title>平均稿件长度</data-title> ${secondsToDisplay(data["totalVideoLength"] / data["count"])}</span>
+                    <span class="idc-meta-item"><data-title>平均稿件长度</data-title> ${secondsToDisplay(data["totalVideoLength"] / (data["count"] > biliScopeOptions.maxPageCount * NUM_PER_PAGE && biliScopeOptions.maxPageCount * NUM_PER_PAGE !== null ? biliScopeOptions.maxPageCount * NUM_PER_PAGE: data["count"]))}</span>
                 </div>
             </div>
             <div id="biliscope-tag-list">

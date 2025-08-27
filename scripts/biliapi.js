@@ -203,9 +203,17 @@ function updateVideoData(userId, callback) {
 
             let pn = 1;
             let promises = [];
-            while (pn * NUM_PER_PAGE < count) {
-                pn += 1;
-                promises.push(requestSearchPage(userId, pn, map));
+            if (biliScopeOptions.maxPageCount === null) {
+                while (pn * NUM_PER_PAGE < count) {
+                    pn += 1;
+                    promises.push(requestSearchPage(userId, pn, map));
+                }
+            }
+            else {
+                while (pn * NUM_PER_PAGE < count && pn < biliScopeOptions.maxPageCount) {
+                    pn += 1;
+                    promises.push(requestSearchPage(userId, pn, map));
+                }
             }
             Promise.all(promises).then((values) => {
                 cacheAndUpdate(callback, userId, "wordcloud", convertVideoData(map));

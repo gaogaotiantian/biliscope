@@ -179,6 +179,7 @@ const all_options = [
     ['enable-tag-color', null, true],
     ['enable-ip-label', null, true],
     ['enable-video-data', null, true],
+    ['max-page-count', null, null],
     ['min-number', 'minSize', 5],
 ]
 
