@@ -178,7 +178,6 @@ async function requestSearchPage(userId, pn, map) {
                     map.set("totalVideoLength", map.get("totalVideoLength") + videoLengthStringToSeconds(v["length"]));
                 }
             }
-            console.log(data)
             return data;
         })
 }
